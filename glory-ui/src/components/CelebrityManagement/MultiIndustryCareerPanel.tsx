@@ -112,6 +112,8 @@ const MultiIndustryCareerPanel: React.FC<MultiIndustryCareerPanelProps> = ({
     if (!celebrity || !newProject.title) return;
     
     const projectData = {
+      title: newProject.title,
+      type: newProject.type || 'movie',
       ...newProject,
       celebrity_id: celebrity.id,
       industry: celebrity.primary_industry,
@@ -278,7 +280,7 @@ const MultiIndustryCareerPanel: React.FC<MultiIndustryCareerPanelProps> = ({
               <option value="">Choose a skill...</option>
               {Object.entries(skills).map(([skill, value]) => (
                 <option key={skill} value={skill}>
-                  {skill.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())} ({value})
+                  {skill.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())} ({(value as number)})
                 </option>
               ))}
             </select>
@@ -314,12 +316,12 @@ const MultiIndustryCareerPanel: React.FC<MultiIndustryCareerPanelProps> = ({
                 <span className="text-sm font-medium capitalize">
                   {skill.replace('_', ' ')}
                 </span>
-                <span className="text-sm font-bold">{value}</span>
+                <span className="text-sm font-bold">{typeof value === 'number' ? value : 0}</span>
               </div>
               <div className="w-full bg-gray-200 rounded-full h-2">
                 <div 
                   className="bg-blue-500 h-2 rounded-full transition-all duration-300"
-                  style={{ width: `${value}%` }}
+                  style={{ width: `${typeof value === 'number' ? value : 0}%` }}
                 />
               </div>
             </div>

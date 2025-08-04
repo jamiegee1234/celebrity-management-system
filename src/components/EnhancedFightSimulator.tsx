@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Fighter, Match, FightResult, RoundData } from '../lib/unified-types'
-import { combatEngine, CombatEngineConfig } from '../lib/combat-engine'
+import { GloryCombatEngine, CombatEngineConfig } from '../lib/combat-engine'
 import { businessEngine, FinancialMetrics, MarketAnalysis } from '../lib/business-engine'
 import { 
   Play, 
@@ -53,6 +53,13 @@ const EnhancedFightSimulator: React.FC<EnhancedFightSimulatorProps> = ({
   const [liveStats, setLiveStats] = useState<any>(null)
 
   const [fighterA, fighterB] = fighters
+  const combatEngine = new GloryCombatEngine({
+    aiEnabled: true,
+    realTimeSimulation: true,
+    difficultyLevel: 'medium',
+    commentaryEnabled: true,
+    healthMonitoring: true
+  })
 
   useEffect(() => {
     // Initialize market analysis for both fighters
@@ -62,7 +69,7 @@ const EnhancedFightSimulator: React.FC<EnhancedFightSimulatorProps> = ({
 
     // Get AI prediction
     const aiPrediction = combatEngine.getConfig().aiEnabled ? 
-      combatEngine['aiModels'].get('prediction')?.predictWinner(fighterA, fighterB) : null
+      combatEngine['aiModels']?.get('prediction')?.predictWinner(fighterA, fighterB) : null
     setPrediction(aiPrediction)
   }, [fighterA, fighterB])
 
@@ -119,7 +126,7 @@ const EnhancedFightSimulator: React.FC<EnhancedFightSimulatorProps> = ({
     const baseRevenue = 1000000 // Base revenue for a fight
     const popularityMultiplier = 1 + (avgPopularity / 100)
     const titleFightMultiplier = match.belt ? 1.5 : 1.0
-    const excitementMultiplier = 1 + (result.rating / 10)
+    const excitementMultiplier = 1 + (result.fight_rating / 10)
 
     const totalRevenue = Math.round(baseRevenue * popularityMultiplier * titleFightMultiplier * excitementMultiplier)
 
@@ -130,7 +137,7 @@ const EnhancedFightSimulator: React.FC<EnhancedFightSimulatorProps> = ({
     const merchandiseRevenue = Math.round(totalRevenue * 0.1)
 
     // Calculate expenses
-    const fighterPurses = (fighterA.contract?.base_salary || 0) + (fighterB.contract?.base_salary || 0)
+    const fighterPurses = (fighterA.current_contract_value || 0) + (fighterB.current_contract_value || 0)
     const venueCosts = 200000
     const productionCosts = 150000
     const marketingCosts = Math.round(totalRevenue * 0.1)
@@ -359,7 +366,7 @@ const EnhancedFightSimulator: React.FC<EnhancedFightSimulatorProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <h4 className="font-semibold text-gray-900 mb-2">Winner</h4>
-              <p className="text-2xl font-bold text-green-600">{fightResult.winner}</p>
+              <p className="text-2xl font-bold text-green-600">{fightResult.winner?.name || 'Unknown'}</p>
               <p className="text-sm text-gray-600 mt-1">
                 {fightResult.timeInRound} in round {fightResult.round}
               </p>
@@ -373,36 +380,22 @@ const EnhancedFightSimulator: React.FC<EnhancedFightSimulatorProps> = ({
                     <Star
                       key={i}
                       className={`w-5 h-5 ${
-                        i < Math.floor(fightResult.rating / 2)
+                        i < Math.floor(fightResult.fight_rating / 2)
                           ? 'text-yellow-500 fill-current'
                           : 'text-gray-300'
                       }`}
                     />
                   ))}
                 </div>
-                <span className="text-lg font-semibold">({fightResult.rating}/10)</span>
+                <span className="text-lg font-semibold">({fightResult.fight_rating}/10)</span>
               </div>
               <p className="text-sm text-gray-600 mt-1">
-                {fightResult.rating >= 8 ? 'Excellent fight!' :
-                 fightResult.rating >= 6 ? 'Good fight' :
-                 fightResult.rating >= 4 ? 'Average fight' : 'Poor fight'}
+                {fightResult.fight_rating >= 8 ? 'Excellent fight!' :
+                 fightResult.fight_rating >= 6 ? 'Good fight' :
+                 fightResult.fight_rating >= 4 ? 'Average fight' : 'Poor fight'}
               </p>
             </div>
           </div>
-
-          {fightResult.highlights && fightResult.highlights.length > 0 && (
-            <div className="mt-4 pt-4 border-t border-gray-200">
-              <h4 className="font-semibold text-gray-900 mb-2">Highlights</h4>
-              <ul className="space-y-1">
-                {fightResult.highlights.map((highlight, index) => (
-                  <li key={index} className="text-sm text-gray-700 flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full" />
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
       )}
 
@@ -455,27 +448,25 @@ const EnhancedFightSimulator: React.FC<EnhancedFightSimulatorProps> = ({
       )}
 
       {/* Round-by-Round Analysis */}
-      {fightResult?.roundData && fightResult.roundData.length > 0 && (
+      {simulationState.roundData && simulationState.roundData.length > 0 && (
         <div className="mt-6">
           <h3 className="text-xl font-bold text-gray-900 mb-4">Round-by-Round Analysis</h3>
           <div className="space-y-3 max-h-64 overflow-y-auto">
-            {fightResult.roundData.map((round, index) => (
+            {simulationState.roundData.map((round, index) => (
               <div key={index} className="bg-gray-50 rounded-lg p-3">
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-semibold">Round {round.round}</h4>
+                  <h4 className="font-semibold">Round {round.round_number}</h4>
                   <div className="flex items-center space-x-4 text-sm">
-                    <span>Punches: {round.punchStats.fighterA.landed + round.punchStats.fighterB.landed}</span>
-                    <span>Power: {round.punchStats.fighterA.power + round.punchStats.fighterB.power}</span>
-                    {round.knockdowns.length > 0 && (
+                    <span>Punches: {round.fighter_a_punches + round.fighter_b_punches}</span>
+                    <span>Power: {round.fighter_a_power_shots + round.fighter_b_power_shots}</span>
+                    {round.knockdowns && round.knockdowns.length > 0 && (
                       <span className="text-red-600 font-medium">
                         {round.knockdowns.length} KD{round.knockdowns.length > 1 ? 's' : ''}
                       </span>
                     )}
                   </div>
                 </div>
-                {round.commentary && (
-                  <p className="text-sm text-gray-700">{round.commentary.text}</p>
-                )}
+                <p className="text-sm text-gray-600">{round.round_notes?.join(', ') || 'No notes'}</p>
               </div>
             ))}
           </div>

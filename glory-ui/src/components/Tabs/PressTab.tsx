@@ -134,7 +134,7 @@ const PressTab = () => {
                   <option value="">Choose a match</option>
                   {matches.map((match) => (
                     <option key={match.id} value={match.id}>
-                      {match.fighter_a.name} vs {match.fighter_b.name} - {match.venue}
+                      Fighter {match.fighter_a} vs Fighter {match.fighter_b} - {match.venue}
                     </option>
                   ))}
                 </select>

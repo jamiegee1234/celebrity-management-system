@@ -7,7 +7,7 @@ import { useMatches } from '../../hooks/useApi';
 import CommentaryPanel from '../CommentaryPanel';
 
 const MatchesTab = () => {
-  const [selectedMatch, setSelectedMatch] = useState<number | null>(null);
+  const [selectedMatch, setSelectedMatch] = useState<string | null>(null);
   const [commentaryData, setCommentaryData] = useState<any>(null);
   const [isGeneratingCommentary, setIsGeneratingCommentary] = useState(false);
   const [showScheduleForm, setShowScheduleForm] = useState(false);
@@ -207,20 +207,26 @@ const MatchesTab = () => {
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <h3 className="text-xl font-semibold">
-                    {match.fighter_a_name} vs {match.fighter_b_name}
+                    Fighter {match.fighter_a} vs Fighter {match.fighter_b}
                   </h3>
                   {match.result ? (
-                    <p className="text-green-400 font-medium mt-1">{match.result}</p>
+                    <p className="text-green-400 font-medium mt-1">
+                      {match.result.winner} wins by {match.result.method}
+                    </p>
                   ) : (
                     <p className="text-yellow-400 font-medium mt-1">Scheduled</p>
                   )}
-                  <p className="text-gray-400 text-sm mt-1">{match.match_date} • {match.venue_name}</p>
+                  <p className="text-gray-400 text-sm mt-1">
+                    {match.fight_date instanceof Date ? match.fight_date.toLocaleDateString() : match.fight_date} • {match.venue}
+                  </p>
                   <div className="mt-2 flex space-x-2">
                     <span className="bg-blue-600 text-blue-100 px-2 py-1 rounded text-xs font-medium">
-                      {match.fighter_a?.weight_class || 'Unknown'}
+                      {/* TODO: Fetch fighter data to get weight class */}
+                      Unknown Weight Class
                     </span>
                     <span className="bg-gray-600 text-gray-100 px-2 py-1 rounded text-xs font-medium">
-                      {match.fighter_a?.record || '0-0'} vs {match.fighter_b?.record || '0-0'}
+                      {/* TODO: Fetch fighter data to get records */}
+                      0-0 vs 0-0
                     </span>
                   </div>
                 </div>
@@ -238,20 +244,16 @@ const MatchesTab = () => {
                 <div className="mt-4 space-y-4 border-t border-gray-700 pt-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <h4 className="font-semibold mb-2 text-blue-400">{match.fighter_a_name}</h4>
-                      <p className="text-sm text-gray-300">Weight Class: {match.fighter_a?.weight_class || 'Unknown'}</p>
-                      <p className="text-sm text-gray-300">Record: {match.fighter_a?.record || '0-0'}</p>
-                      {match.fighter_a?.nationality && (
-                        <p className="text-sm text-gray-300">Nationality: {match.fighter_a.nationality}</p>
-                      )}
+                      <h4 className="font-semibold mb-2 text-blue-400">Fighter {match.fighter_a}</h4>
+                      <p className="text-sm text-gray-300">Weight Class: {/* TODO: Fetch fighter data */}Unknown</p>
+                      <p className="text-sm text-gray-300">Record: {/* TODO: Fetch fighter data */}0-0</p>
+                      <p className="text-sm text-gray-300">Nationality: {/* TODO: Fetch fighter data */}Unknown</p>
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-2 text-red-400">{match.fighter_b_name}</h4>
-                      <p className="text-sm text-gray-300">Weight Class: {match.fighter_b?.weight_class || 'Unknown'}</p>
-                      <p className="text-sm text-gray-300">Record: {match.fighter_b?.record || '0-0'}</p>
-                      {match.fighter_b?.nationality && (
-                        <p className="text-sm text-gray-300">Nationality: {match.fighter_b.nationality}</p>
-                      )}
+                      <h4 className="font-semibold mb-2 text-red-400">Fighter {match.fighter_b}</h4>
+                      <p className="text-sm text-gray-300">Weight Class: {/* TODO: Fetch fighter data */}Unknown</p>
+                      <p className="text-sm text-gray-300">Record: {/* TODO: Fetch fighter data */}0-0</p>
+                      <p className="text-sm text-gray-300">Nationality: {/* TODO: Fetch fighter data */}Unknown</p>
                     </div>
                   </div>
 

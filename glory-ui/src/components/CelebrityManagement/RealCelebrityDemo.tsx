@@ -1,30 +1,79 @@
 import React, { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Progress } from '@/components/ui/progress';
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card';
+import { Button } from '../../components/ui/button';
+import { Badge } from '../../components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/ui/tabs';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/ui/select';
+import { Progress } from '../../components/ui/progress';
 import { 
+  TrendingUp, 
+  Users, 
+  Star, 
+  DollarSign, 
+  Calendar,
+  Award,
+  Target,
+  Zap,
+  Briefcase,
+  Music,
+  Film,
+  Trophy,
+  Instagram,
+  Building,
+  Plus,
+  Search,
+  Filter,
+  Download,
+  Share2,
+  Heart,
+  Eye,
+  MessageCircle,
+  ThumbsUp,
+  TrendingDown,
+  AlertCircle,
+  CheckCircle,
+  Clock,
+  MapPin,
+  Globe,
+  User,
+  Settings,
+  BarChart3,
+  PieChart,
+  Activity,
+  LineChart,
+  Target as TargetIcon,
+  Award as AwardIcon,
+  Star as StarIcon,
+  Users as UsersIcon,
+  TrendingUp as TrendingUpIcon,
+  DollarSign as DollarSignIcon,
+  Calendar as CalendarIcon,
+  Clock as ClockIcon,
+  MapPin as MapPinIcon,
+  Globe as GlobeIcon,
+  User as UserIcon,
+  Settings as SettingsIcon,
+  BarChart3 as BarChart3Icon,
+  PieChart as PieChartIcon,
+  Activity as ActivityIcon,
+  LineChart as LineChartIcon
+} from 'lucide-react';
+
+import type { 
   Celebrity, 
-  CelebrityIndustryValue, 
-  celebrityManagementEngine,
-  REAL_CELEBRITIES,
-  getCelebritiesByIndustry,
-  getTopCelebrities,
-  getCelebritiesByNetWorth
-} from '@/lib/unified-types';
+  CelebrityIndustryValue
+} from '../../lib/unified-types';
 import { 
-  getCelebrityTemplates,
-  getCelebrityTemplate,
-  getDefaultCelebrityStats,
-  getDefaultPersonalityTraits,
-  getDefaultActingSkills,
-  getDefaultMusicSkills,
-  getDefaultSportsSkills,
-  getDefaultSocialMediaSkills,
-  getDefaultBusinessSkills
-} from '@/lib/celebrity-data';
+  DEFAULT_CELEBRITY_STATS,
+  DEFAULT_PERSONALITY_TRAITS,
+  DEFAULT_ACTING_SKILLS,
+  DEFAULT_MUSIC_SKILLS,
+  DEFAULT_SPORTS_SKILLS,
+  DEFAULT_SOCIAL_MEDIA_SKILLS,
+  DEFAULT_BUSINESS_SKILLS,
+  REAL_CELEBRITIES
+} from '../../lib/celebrity-data';
+import { celebrityManagementEngine } from '../../lib/celebrity-management-engine';
 
 const RealCelebrityDemo: React.FC = () => {
   const [celebrities, setCelebrities] = useState<Celebrity[]>([]);
@@ -150,7 +199,7 @@ const RealCelebrityDemo: React.FC = () => {
             <CardTitle className="text-sm">Filter by Industry</CardTitle>
           </CardHeader>
           <CardContent>
-            <Select value={selectedIndustry} onValueChange={(value) => loadCelebritiesByIndustry(value as CelebrityIndustryValue)}>
+            <Select value={selectedIndustry} onChange={(e) => loadCelebritiesByIndustry(e.target.value as CelebrityIndustryValue)}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
@@ -181,7 +230,7 @@ const RealCelebrityDemo: React.FC = () => {
             <CardTitle className="text-sm">Net Worth Filter</CardTitle>
           </CardHeader>
           <CardContent>
-            <Select value={minNetWorth.toString()} onValueChange={(value) => loadCelebritiesByNetWorth(parseInt(value))}>
+            <Select value={minNetWorth.toString()} onChange={(e) => loadCelebritiesByNetWorth(parseInt(e.target.value))}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>

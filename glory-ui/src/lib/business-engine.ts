@@ -398,7 +398,7 @@ export class GloryBusinessEngine {
     const marketValue = this.calculateFighterMarketValue(fighter)
     const leverage = this.calculateNegotiationLeverage(fighter, initialOffer)
 
-    let reasoning = `Based on ${fighter.name}'s market value of $${marketValue.toLocaleString()} and current leverage, `
+    let reasoning = `Based on ${fighter.name}'s market value of £${marketValue.toLocaleString()} and current leverage, `
 
     if (counterOffer.base_salary > initialOffer.base_salary) {
       reasoning += `we're requesting a higher base salary to reflect their market value. `

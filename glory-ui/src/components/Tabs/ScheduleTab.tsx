@@ -103,7 +103,7 @@ const ScheduleTab = () => {
             <div key={fighter.id} className="bg-gray-700 rounded-lg p-4">
               <h4 className="font-semibold text-white">{fighter.name}</h4>
               <p className="text-gray-300 text-sm">{fighter.weight_class}</p>
-              <p className="text-gray-400 text-sm">Record: {fighter.record}</p>
+              <p className="text-gray-400 text-sm">Record: {fighter.record_wins || 0}-{fighter.record_losses || 0}-{fighter.record_draws || 0}</p>
               {fighter.nationality && (
                 <p className="text-gray-400 text-sm">Nationality: {fighter.nationality}</p>
               )}

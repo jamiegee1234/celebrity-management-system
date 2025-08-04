@@ -184,7 +184,7 @@ const RankingsTabEnhanced: React.FC<RankingsTabEnhancedProps> = ({ className }) 
 
             <div className="space-y-2">
               <Label htmlFor="weight-class">Weight Class</Label>
-              <Select value={selectedWeightClass} onValueChange={setSelectedWeightClass}>
+              <Select value={selectedWeightClass} onChange={(e) => setSelectedWeightClass(e.target.value)}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
@@ -201,7 +201,7 @@ const RankingsTabEnhanced: React.FC<RankingsTabEnhancedProps> = ({ className }) 
 
             <div className="space-y-2">
               <Label htmlFor="organization">Organization</Label>
-              <Select value={selectedOrganization} onValueChange={setSelectedOrganization}>
+              <Select value={selectedOrganization} onChange={(e) => setSelectedOrganization(e.target.value)}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
@@ -219,7 +219,7 @@ const RankingsTabEnhanced: React.FC<RankingsTabEnhancedProps> = ({ className }) 
             <div className="space-y-2">
               <Label htmlFor="sort">Sort By</Label>
               <div className="flex gap-2">
-                <Select value={sortBy} onValueChange={(value: 'rank' | 'name' | 'record') => setSortBy(value)}>
+                <Select value={sortBy} onChange={(e) => setSortBy(e.target.value as 'rank' | 'name' | 'record')}>
                   <SelectTrigger className="flex-1">
                     <SelectValue />
                   </SelectTrigger>

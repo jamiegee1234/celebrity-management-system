@@ -281,7 +281,7 @@ const CelebrityDemoPage: React.FC = () => {
                 </div>
               )}
 
-              {selectedCelebrity.business_skills && (
+              {/* {selectedCelebrity.business_skills && (
                 <div>
                   <h3 className="text-lg font-semibold text-white mb-3">Business Skills</h3>
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
@@ -293,10 +293,10 @@ const CelebrityDemoPage: React.FC = () => {
                     ))}
                   </div>
                 </div>
-              )}
+              )} */}
 
               {/* Personality Traits */}
-              {selectedCelebrity.personality_traits && (
+              {/* {selectedCelebrity.personality_traits && (
                 <div>
                   <h3 className="text-lg font-semibold text-white mb-3">Personality Traits</h3>
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
@@ -308,7 +308,7 @@ const CelebrityDemoPage: React.FC = () => {
                     ))}
                   </div>
                 </div>
-              )}
+              )} */}
             </CardContent>
           </Card>
         )}

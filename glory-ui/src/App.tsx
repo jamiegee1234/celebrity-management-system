@@ -14,7 +14,8 @@ import {
   Dumbbell,
   UserCheck,
   Building,
-  Mic
+  Mic,
+  GraduationCap
 } from 'lucide-react';
 
 // New Tab Components with Apollo Client Integration
@@ -40,6 +41,7 @@ import AdvancedAnalyticsDashboard2 from './components/AdvancedFeatures/AdvancedA
 import ContractualPromotionalPanel from './components/AdvancedSystems/ContractualPromotionalPanel';
 import WeightManagementPanel from './components/AdvancedSystems/WeightManagementPanel';
 import TrainingCampPanel from './components/AdvancedSystems/TrainingCampPanel';
+import AmateurProfessionalPathwayPanel from './components/AdvancedSystems/AmateurProfessionalPathwayPanel';
 
 function classNames(...classes: string[]) {
   return classes.filter(Boolean).join(' ');
@@ -144,6 +146,7 @@ const App: React.FC = () => {
     { name: 'Contracts & Promo', icon: Building, component: ContractualPromotionalPanel },
     { name: 'Weight Management', icon: Scale, component: WeightManagementPanel },
     { name: 'Training Camps', icon: Dumbbell, component: TrainingCampPanel },
+    { name: 'Amateur Pathway', icon: GraduationCap, component: AmateurProfessionalPathwayPanel },
   ];
 
   return (

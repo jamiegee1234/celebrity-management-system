@@ -1,64 +1,73 @@
-import React from 'react';
-import {
-  Users,
-  DollarSign,
-  Calendar,
-  Target,
-  Brain,
-  Heart,
-  BarChart3,
-  Trophy,
-  Mic,
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { 
+  Home, 
+  Users, 
+  Trophy, 
+  Calendar, 
   Settings,
-  Crown,
   Star,
-  Play
-} from 'lucide-react';
-import { TabType, NavigationTab } from '@/types/game';
+  TrendingUp,
+  Building
+} from "lucide-react";
 
-interface GameNavigationProps {
-  activeTab: TabType;
-  onTabChange: (tab: TabType) => void;
-}
+export default function GameNavigation() {
+  const navigationItems = [
+    {
+      href: "/",
+      label: "Boxing Manager",
+      icon: Home,
+      description: "Main boxing management interface"
+    },
+    {
+      href: "/celebrity-dashboard",
+      label: "Celebrity Agency",
+      icon: Star,
+      description: "Celebrity management and entertainment"
+    },
+    {
+      href: "/entertainment-database",
+      label: "Entertainment DB",
+      icon: Building,
+      description: "Entertainment industry database"
+    },
+    {
+      href: "/ai-testing",
+      label: "AI Testing",
+      icon: TrendingUp,
+      description: "AI integration testing"
+    }
+  ];
 
-const navigationTabs: NavigationTab[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: Target },
-  { id: 'fighters', label: 'Fighters', icon: Users },
-  { id: 'business', label: 'Business', icon: DollarSign },
-  { id: 'events', label: 'Events', icon: Calendar },
-  { id: 'rankings', label: 'Rankings', icon: BarChart3 },
-  { id: 'titles', label: 'Titles', icon: Trophy },
-  { id: 'press', label: 'Press', icon: Mic },
-  { id: 'analytics', label: 'Analytics', icon: BarChart3 },
-  { id: 'ai', label: 'AI Tools', icon: Brain },
-  { id: 'health', label: 'Health', icon: Heart },
-  { id: 'tournament', label: 'Tournament', icon: Crown },
-  { id: 'simulation', label: 'Simulation', icon: Play },
-  { id: 'premium', label: 'Premium', icon: Star },
-  { id: 'settings', label: 'Settings', icon: Settings }
-];
-
-export const GameNavigation: React.FC<GameNavigationProps> = ({ activeTab, onTabChange }) => {
   return (
-    <nav className="bg-gray-800 border-b border-gray-700">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex space-x-8">
-          {navigationTabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => onTabChange(tab.id)}
-              className={`flex items-center space-x-2 py-4 px-2 border-b-2 font-medium text-sm transition-colors ${
-                activeTab === tab.id
-                  ? 'border-red-500 text-red-400'
-                  : 'border-transparent text-gray-300 hover:text-white hover:border-gray-300'
-              }`}
-            >
-              <tab.icon className="w-5 h-5" />
-              <span>{tab.label}</span>
-            </button>
-          ))}
+    <nav className="bg-dark-100 border-b border-gray-700 px-6 py-4">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-8">
+            {navigationItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link key={item.href} href={item.href}>
+                  <Button 
+                    variant="ghost" 
+                    className="flex items-center space-x-2 text-gray-300 hover:text-white hover:bg-gray-700"
+                  >
+                    <Icon className="w-4 h-4" />
+                    <span>{item.label}</span>
+                  </Button>
+                </Link>
+              );
+            })}
+          </div>
+          
+          <div className="flex items-center space-x-4">
+            <div className="text-right">
+              <div className="text-sm text-gray-400">Game Mode</div>
+              <div className="text-lg font-bold text-primary">Glory Boxing + Entertainment</div>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
   );
-};
+}

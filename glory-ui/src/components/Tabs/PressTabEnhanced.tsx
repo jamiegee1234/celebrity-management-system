@@ -117,8 +117,8 @@ const PressTabEnhanced: React.FC<PressTabEnhancedProps> = ({ className }) => {
 
   const getFightersForMatch = (match: Match): { fighterA?: Fighter; fighterB?: Fighter } => {
     return {
-      fighterA: getFighterById(match.fighter_a_id),
-      fighterB: getFighterById(match.fighter_b_id)
+      fighterA: getFighterById(match.fighter_a),
+      fighterB: getFighterById(match.fighter_b)
     };
   };
 
@@ -127,7 +127,7 @@ const PressTabEnhanced: React.FC<PressTabEnhancedProps> = ({ className }) => {
     .slice(0, 5);
 
   const upcomingMatches = matches
-    .filter(match => new Date(match.date) > new Date() && match.status === 'scheduled')
+    .filter(match => new Date(match.fight_date) > new Date() && match.status === 'scheduled')
     .slice(0, 3);
 
   if (conferencesLoading || matchesLoading || fightersLoading) {
@@ -201,7 +201,7 @@ const PressTabEnhanced: React.FC<PressTabEnhancedProps> = ({ className }) => {
                     <Label htmlFor="press_conference_id">Press Conference</Label>
                     <Select
                       value={formData.press_conference_id}
-                      onValueChange={(value) => updateField('press_conference_id', value)}
+                      onChange={(e) => updateField('press_conference_id', e.target.value)}
                     >
                       <SelectTrigger className={cn(errors.press_conference_id && "border-destructive")}>
                         <SelectValue placeholder="Select a press conference" />
@@ -267,7 +267,7 @@ const PressTabEnhanced: React.FC<PressTabEnhancedProps> = ({ className }) => {
                       <Label htmlFor="category">Category</Label>
                       <Select
                         value={formData.category}
-                        onValueChange={(value) => updateField('category', value)}
+                        onChange={(e) => updateField('category', e.target.value)}
                       >
                         <SelectTrigger>
                           <SelectValue />
@@ -290,7 +290,7 @@ const PressTabEnhanced: React.FC<PressTabEnhancedProps> = ({ className }) => {
                       <Label htmlFor="importance">Importance Level</Label>
                       <Select
                         value={formData.importance.toString()}
-                        onValueChange={(value) => updateField('importance', parseInt(value))}
+                        onChange={(e) => updateField('importance', parseInt(e.target.value))}
                       >
                         <SelectTrigger>
                           <SelectValue />
@@ -384,7 +384,7 @@ const PressTabEnhanced: React.FC<PressTabEnhancedProps> = ({ className }) => {
                               </div>
                               <div className="flex items-center gap-1">
                                 <Calendar className="h-3 w-3" />
-                                {format(new Date(match.date), 'MMM dd, yyyy')}
+                                {format(new Date(match.fight_date), 'MMM dd, yyyy')}
                               </div>
                             </div>
                           </div>
@@ -451,7 +451,7 @@ const PressTabEnhanced: React.FC<PressTabEnhancedProps> = ({ className }) => {
                             </div>
                             <div className="flex items-center gap-1">
                               <Calendar className="h-3 w-3" />
-                              {format(new Date(match.date), 'MMM dd, yyyy')}
+                              {format(new Date(match.fight_date), 'MMM dd, yyyy')}
                             </div>
                           </div>
                         )}

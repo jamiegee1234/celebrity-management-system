@@ -158,7 +158,7 @@ const ScheduleTabEnhanced: React.FC<ScheduleTabEnhancedProps> = ({ className }) 
                   <Label htmlFor="fighter_a_id">Fighter A</Label>
                   <Select
                     value={formData.fighter_a_id}
-                    onValueChange={(value) => updateField('fighter_a_id', value)}
+                    onChange={(e) => updateField('fighter_a_id', e.target.value)}
                   >
                     <SelectTrigger className={cn(errors.fighter_a_id && "border-destructive")}>
                       <SelectValue placeholder="Select Fighter A" />
@@ -182,7 +182,7 @@ const ScheduleTabEnhanced: React.FC<ScheduleTabEnhancedProps> = ({ className }) 
                   <Label htmlFor="fighter_b_id">Fighter B</Label>
                   <Select
                     value={formData.fighter_b_id}
-                    onValueChange={(value) => updateField('fighter_b_id', value)}
+                    onChange={(e) => updateField('fighter_b_id', e.target.value)}
                   >
                     <SelectTrigger className={cn(errors.fighter_b_id && "border-destructive")}>
                       <SelectValue placeholder="Select Fighter B" />
